@@ -1,0 +1,14 @@
+name = "pushly"
+main = "src/worker.js"
+compatibility_date = "2024-11-01"
+
+[[d1_databases]]
+binding = "DB"
+database_name = "pushly"
+database_id = "REPLACE_WITH_YOUR_D1_ID"
+
+# Secrets (set with `wrangler secret put`, never commit):
+#   ADMIN_TOKEN
+
+[triggers]
+crons = ["*/5 * * * *"]  # runs RSS check, auto-send queue and weekly digest
