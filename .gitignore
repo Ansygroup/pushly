@@ -1,0 +1,8 @@
+.env
+.dev.vars
+*.key
+*.pem
+node_modules/
+.wrangler/
+paste*.js
+worker.stage*.js
