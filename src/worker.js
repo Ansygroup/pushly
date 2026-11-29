@@ -44,7 +44,7 @@ async function limited(env, key, max, ms) {
   const r = await env.DB.prepare('INSERT INTO rl (k,n,w) VALUES (?,1,?) ON CONFLICT(k) DO UPDATE SET n=CASE WHEN w=excluded.w THEN n+1 ELSE 1 END, w=excluded.w RETURNING n').bind(key, w).first();
   return r.n > max;
 }
-const DEFAULT_GOOGLE_CLIENT = 'YOUR_GOOGLE_CLIENT_ID.apps.googleusercontent.com';
+const DEFAULT_GOOGLE_CLIENT = '174209487989-vtide05c3idsgk9rcqdbhjgvp5bbri64.apps.googleusercontent.com';
 const b64s = (s) => btoa(s).replace(/\+/g, '-').replace(/\//g, '_').replace(/=+$/, '');
 function safeUrl(u) {
   const x = new URL(String(u || ''));
@@ -131,7 +131,7 @@ async function newVapid() {
 async function vapidHeader(site, endpoint) {
   const aud = new URL(endpoint).origin;
   const head = b64u(enc.encode(JSON.stringify({ typ: 'JWT', alg: 'ES256' })));
-  const body = b64u(enc.encode(JSON.stringify({ aud, exp: Math.floor(Date.now() / 1000) + 12 * 3600, sub: 'mailto:admin@your-domain.example' })));
+  const body = b64u(enc.encode(JSON.stringify({ aud, exp: Math.floor(Date.now() / 1000) + 12 * 3600, sub: 'mailto:admin@aiblogger.us.ci' })));
   const key = await crypto.subtle.importKey('jwk', JSON.parse(site.vapid_priv), { name: 'ECDSA', namedCurve: 'P-256' }, false, ['sign']);
   const sig = await crypto.subtle.sign({ name: 'ECDSA', hash: 'SHA-256' }, key, enc.encode(head + '.' + body));
   return `vapid t=${head}.${body}.${b64u(sig)}, k=${site.vapid_pub}`;

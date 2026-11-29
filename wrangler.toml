@@ -1,14 +1,33 @@
-name = "pushly"
+# Matches the live Cloudflare Worker "pushkit" (served at pushly.cc.cd), as read on 2026-11-29.
+# NOTE: the worker name must stay "pushkit" so `wrangler deploy` updates the live worker
+# instead of creating a new one.
+name = "pushkit"
 main = "src/worker.js"
-compatibility_date = "2024-11-01"
+compatibility_date = "2026-11-26"
+workers_dev = true
 
 [[d1_databases]]
 binding = "DB"
-database_name = "pushly"
-database_id = "REPLACE_WITH_YOUR_D1_ID"
+database_name = "pushkit-db"
+database_id = "10f62ccb-6d7b-4307-bc51-32c2b2971975"
 
-# Secrets (set with `wrangler secret put`, never commit):
-#   ADMIN_TOKEN
+# Workers AI (used by the AI writing helper)
+[ai]
+binding = "AI"
+
+[[routes]]
+pattern = "pushly.cc.cd"
+custom_domain = true
 
 [triggers]
 crons = ["*/5 * * * *"]  # runs RSS check, auto-send queue and weekly digest
+
+[observability]
+enabled = true
+head_sampling_rate = 1
+
+# Secrets (set with `wrangler secret put`, never commit):
+#   ADMIN_TOKEN
+# Optional vars (not set on the live worker today):
+#   GOOGLE_CLIENT_ID  - overrides DEFAULT_GOOGLE_CLIENT in src/worker.js
+#   SIGNUP_OPEN       - "1" forces sign-ups open

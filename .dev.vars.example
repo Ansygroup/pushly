@@ -1,0 +1,4 @@
+# Copy to .dev.vars for `wrangler dev`. Never commit .dev.vars.
+ADMIN_TOKEN=
+# GOOGLE_CLIENT_ID=
+# SIGNUP_OPEN=1
